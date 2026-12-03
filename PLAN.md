@@ -69,9 +69,9 @@ Commits `restructure-3` branch: the plan, `bounds` shared by `display.rs` and `p
 
 ### restructure-2: done (2026-10-21)
 
-Commits `dac1e91..HEAD` on branch `restructure-2` (plan `dac1e91`, menu keys
-`d5571cf`, menu split `bb3f753`, tree split `645a01c`, draw split `e58b1ad`, run
-and job flow `65cb9da`, access split `72bccca`, last clone, and the closing
+Commits `ed4f9d0..HEAD` on branch `restructure-2` (plan `ed4f9d0`, menu keys
+`0750299`, menu split `fa3f502`, tree split `e3aec4a`, draw split `f9786a3`, run
+and job flow `092766a`, access split `ba3abd7`, last clone, and the closing
 notes). Source files over 400 lines 13 to 8 (all eight left alone on purpose:
 `theme.rs`, `model.rs`, `engine.py`, `nodes.py`, `jobs.py`, `session.py` and the
 two template copies in `tools/`), clones 2 to 0, web `draw.rs` 932 to 371 lines,
@@ -82,23 +82,23 @@ Rust suites) except `use` lines and the file lists of the source-reading tests.
 
 ### restructure: done (2026-10-20)
 
-Commits `71f466e..HEAD` on branch `restructure` (measure `08438ca`, web split
-`dd7584d`, test split `2651239`, ports `4009aa0`, and the closing notes). Files
+Commits `cb1bcef..HEAD` on branch `restructure` (measure `344926c`, web split
+`17cd41d`, test split `23147f2`, ports `8921851`, and the closing notes). Files
 over 400 lines 7 to 5, modules over five imports 2 to 2 (the web `lib.rs` went
 from 7 to 6, `session.py` stays at 7 by design), clones 0 to 0; left alone on
 purpose, with reasons, in DESIGN.md. Tests unchanged: 220 Python, 122 Rust.
 
 ### speed-up: done (2026-10-20)
 
-Commits `971fb48..29d5f57` (benchmarks `30634e3`, engine
-`b49e16b`, edits `6fc7183`, drawing `e258928`, and the closing notes). Python
+Commits `07b23ea..ccae47e` (benchmarks `31bfc0f`, engine
+`8f32a97`, edits `50951b2`, drawing `2998ad8`, and the closing notes). Python
 `run` on a 2000-node chain 490 to 5.9 ms, build 2059 to 795 ms; redraw of a
 200-node page 3.4 to 0.21 ms; page load unchanged. The numbers, the decisions and
 the Tier 3 items left alone on purpose are in DESIGN.md.
 
 ### ui-design-pass: done (2026-10-20)
 
-Commits `0eeb4ee..cb6a819` on branch `ui-design-pass` (palette-try is `cb6a819`; baseline `710a82f`, direction `05d8ae7`, tasks 1 to 4 `f6146a2`, `3fcdd25`, `a5b971e`, `3ffabdd`). axe-core
+Commits `8875174..a6db7ac` on branch `ui-design-pass` (palette-try is `a6db7ac`; baseline `df9e4fa`, direction `b970c4e`, tasks 1 to 4 `d14ea61`, `8f96e6b`, `9ea1cd9`, `f0bb318`). axe-core
 violations 5 rules to 0 in both themes in every state checked; all theme colour
 pairs at WCAG 2.2 AA, enforced by a native test; focus and press states on every
 page control; the soft modern look in both themes. The numbers and screenshots
@@ -107,7 +107,7 @@ The canvas's own keyboard and screen-reader access became the goal `canvas-acces
 
 ### canvas-accessibility: done (2026-10-21)
 
-Commits `12fc4fe..` (task 27) to the commit "Say when a run ends through the status line"
+Commits `4a7893b..` (task 27) to the commit "Say when a run ends through the status line"
 (task 33), branches `canvas-access-27` to `canvas-access-33`. Everything a mouse does on
 the canvas now has a keyboard route (the keys are in DESIGN.md, under "canvas-accessibility
 spec"), a hidden tree mirrors the graph for screen readers, and a status line says what
@@ -138,7 +138,7 @@ the library (datasets live in examples), and running two jobs of one node at onc
 
 ### visual-ports: done (2026-10-21)
 
-Commits `527571e..HEAD` on `main` (tasks 34 to 38, tasks `box-summaries` and `code-colours` after
+Commits `d871b5b..HEAD` on `main` (tasks 34 to 38, tasks `box-summaries` and `code-colours` after
 the user tried it). Pictures and series are port kinds, a card shows a picture or a chart, `PlotNode`
 grows a row for each link, Save as PNG is in the card menu, the hidden tree describes each display,
 and `docs/visual-ports.md` explains it. All seven criteria are met (spec and results in DESIGN.md);
@@ -148,7 +148,7 @@ screen reader were not tried, and the narrow window and touch were not checked.
 
 ### job-nodes: done (2026-10-21)
 
-Commits `f455b06..HEAD` on `main` (tasks 1 to 7). `element_51.JobNode` (a step form and a work form), a
+Commits `005c802..HEAD` on `main` (tasks 1 to 7). `element_51.JobNode` (a step form and a work form), a
 `JobRunner` on daemon threads, the start, stop, job update and refusal messages, a job row on the
 card (Start, Stop, state, bar), live Plot and picture updates, the run after a job, keyboard and
 screen-reader access, and the Run button's running state. All ten criteria are met (spec and
@@ -158,7 +158,7 @@ variant is the goal `job-isolation` (below, also done).
 
 ### job-isolation: done (2026-10-21)
 
-Commits `11f8a93..HEAD` on `main` (task 8). `isolated = True` on a `JobNode` class runs the job in
+Commits `0b396e9..HEAD` on `main` (task 8). `isolated = True` on a `JobNode` class runs the job in
 a child process (spawn): Stop asks, then kills the process 0.5 s later; a child that dies ends
 `failed` with its exit code; a class a child cannot import (inside a function, off the import
 path, typed into a notebook or a prompt) is refused at Start with a reason. All five criteria are
@@ -167,7 +167,7 @@ met (spec and decisions in DESIGN.md; `docs/jobs.md`, "A job in its own process"
 
 ### auto-run: done (2026-10-21)
 
-Commits `f26351e..f941456`. A `Run automatically` box next to Run: unticked at every load,
+Commits `e516835..2cfd6ea`. A `Run automatically` box next to Run: unticked at every load,
 runs the graph once when ticked (added at the user's request on 2026-10-21) and 300 ms after the last change that alters a result (never a move, never a
 job), Run is `aria-disabled` while ticked, a change during a run says "Still running, will
 run again" and starts one more run when it ends, one replaceable error banner that a
@@ -179,7 +179,7 @@ and the light theme's red border were not checked.
 
 ### mnist-experiment: done (2026-10-21)
 
-Commits `edcbcbf..HEAD` on `main`. `examples/g_experiments/g3_mnist.py`: `MnistSample` (a picture, its
+Commits `6f9fb97..HEAD` on `main`. `examples/g_experiments/g3_mnist.py`: `MnistSample` (a picture, its
 label and its dataset), `Train` (a job, 128 hidden units and 30 epochs by default, a point every
 100 batches) and a Plot, in numpy only; the data (MNIST 11.6 MB from Google's cvdf-datasets,
 Fashion-MNIST 30.9 MB from Zalando's GitHub) download in `main()` into `__data__/` with a pinned
@@ -203,7 +203,7 @@ The MNIST demo GIF (`docs/images/mnist.gif`, 17 s, 4 fps, 720 px, 32 colours, 22
 
 ### series-colour: done (2026-10-22)
 
-Commits `4a12228..385a651` on branch `series-colour`: the `SetColour` edit and file version 4,
+Commits `cdfc9e7..3c42128` on branch `series-colour`: the `SetColour` edit and file version 4,
 the drawing, the colour box and reset button, the example `d7_series_colours.py`, docs and notebook
 cells. Left alone on purpose (Tier 3): a live preview while the colour window is open, a hex text
 box, a Python call `app.set_colour` (`app.apply(SetColour(...))` works), a colour for anything but
@@ -236,7 +236,7 @@ with one fill): 200 nodes 1.55 to 1.4 ms, 12 pictures 1.2 to 1.0 ms, chart after
 
 Five notebooks in `tests/functional/` (`nodes_and_running`, `save_and_load`, `themes`,
 `pictures_and_series`, `jobs`), the runner `tools/run_notebooks.py`, pre-commit hooks at commit
-and at push, and a coverage table with a test (commits `0988e97` to `6b48b32`). On 2026-10-22
+and at push, and a coverage table with a test (commits `87d29d6` to `90b5d36`). On 2026-10-22
 the user asked for the rest: `editing` (the edit records and their refusals, card resize),
 `server_and_protocol` (the handler in-process, then a real WebSocket on a free port with a
 stand-in page; if the machine blocks local sockets that half stops without failing) and
@@ -258,7 +258,7 @@ lines.
 ### card-polish: done (2026-10-21)
 
 See-through wires over cards, the value beside a linked input's source, and View source
-code in the card menu (tasks 39 to 41, commits `1efd344`, `ae687a2` and the task 41
+code in the card menu (tasks 39 to 41, commits `b58112d`, `beba7d1` and the task 41
 commit). Decisions and numbers are in DESIGN.md (the card-polish section, and Results).
 Left out on purpose: renaming a node, which needs a display-name field in the saved file
 (useful when many nodes share a type; for after the experiment goals).
@@ -270,7 +270,7 @@ the palette to the page's colours at once; kept until reload; text readable at A
 whatever the palette. Tests, behaviour and the mapping rule are in DESIGN.md
 (Results and Decisions); example `examples/e_look/e3_palette.py`.
 
-### browser-tests: done (2026-10-22, `ee45c39..af539ee` and the CI fix after it)
+### browser-tests: done (2026-10-22, `ddfc27d..5bea6c0` and the CI fix after it)
 
 `uv run python tools/run_browser_tests.py` runs the four walk-throughs of `tools/ui_keys.js` in
 Playwright's headless Chromium: 160 of 160 rows, 37.2 to 37.3 s on this Mac; a row broken on
@@ -280,7 +280,7 @@ decisions: DESIGN.md, `browser-tests spec`; numbers: Baseline and the Results ro
 
 ### wrap-module: done (2026-10-22)
 
-Branch `wrap-module`, commits `131a3e5..` (plan, then tasks 1 to 4). `element_51.nodes_from_module` and
+Branch `wrap-module`, commits `e0c32cd..` (plan, then tasks 1 to 4). `element_51.nodes_from_module` and
 `nodes_from_ufuncs` return a `Scan` of nodes and skips (`src/element_51/wrap.py`); numpy 2.5.4 gives 85
 nodes and 5 skips; examples `h1_numpy_ufuncs.py` and `h2_own_module.py`, `docs/wrapping.md` (my draft,
 for the user's review), `tests/functional/wrapping.ipynb`. All four criteria are met (spec and decisions in
@@ -316,7 +316,7 @@ that are not ufuncs. Known limit, in Known problems: the four `logical_*` nodes 
     input name), so the file format may need no change at all: the spec checks.
 - Added: 2026-10-22
 
-### default-nodes: done (2026-10-24, `34c6e5e..0a5734a`)
+### default-nodes: done (2026-10-24, `bd3c250..3bbcfd4`)
 
 Every `App` offers `Plot` in `Default nodes/Output nodes`, your nodes go under `User defined nodes`, `defaults=False` gives the 0.3.0 menu, and a clashing name or a listed `PlotNode` raises (spec in DESIGN.md, `default-nodes spec`). Example `d8_default_nodes.py`. Not released: it carries 0.4.0, because a script that lists `PlotNode` stops working. `input-nodes` and `time-plot` build on it.
 
@@ -338,7 +338,7 @@ Every `App` offers `Plot` in `Default nodes/Output nodes`, your nodes go under `
     ever starts by itself (it must not: it is never run automatically).
 - Added: 2026-10-23
 
-### input-nodes: done (2026-10-24, `ae3bee5..4fec6ed`)
+### input-nodes: done (2026-10-24, `ef43ec5..9317e8c`)
 
 `Float`, `Integer`, `Text`, `Flag` and `Slider` are default nodes in `Default nodes/Input nodes` (`src/element_51/inputs.py`). The slider is an HTML range input over the canvas on the card's `value` row; a drag is one undo step; the hidden tree says `Value 3.2, from -10 to 10.`. `a3_arithmetic.py` uses `Float`; new example `d9_slider.py`; fifth walk-through `uiKeysSlider`. Not released (0.4.0). `time-plot` builds on it. Left alone on purpose (Tier 3): an integer slider, a step or log-scale option, a vertical slider.
 
@@ -400,11 +400,11 @@ goal is complete and the antimony-theme goal has criteria 1 to 5 met (the graph
 runs, saves, undoes and has the Antimony look, a light theme, a nested menu and
 the README credit).
 0.1.0 was published to PyPI by the user on 2026-10-20 (built from commit
-`ca74873`, tagged `v0.1.0`). 0.1.1 followed on 2026-10-21 (tagged `v0.1.1`) only to
+`5c9a3c0`, tagged `v0.1.0`). 0.1.1 followed on 2026-10-21 (tagged `v0.1.1`) only to
 add the GitHub link to the PyPI page (`[project.urls]`). 0.2.0 was published by the user on
-2026-10-21 (wheel and sdist on PyPI, checked by Claude; tagged `v0.2.0` on `42ca779` and
+2026-10-21 (wheel and sdist on PyPI, checked by Claude; tagged `v0.2.0` on `5431305` and
 pushed). A version number cannot be reused. 0.3.0 was published by the user on 2026-10-22 (wheel and sdist on PyPI, sizes
-checked against `dist/` by Claude; tagged `v0.3.0` on `eb1a969` and pushed). Since 0.2.0 the
+checked against `dist/` by Claude; tagged `v0.3.0` on `c414bc4` and pushed). Since 0.2.0 the
 repo added the hover text on series boxes, the card resize handle (format version 3), series
 colours (format version 4), Save as CSV and a matplotlib Save as PNG (matplotlib, numpy and pillow became
 runtime dependencies); this is what 0.3.0 carries. The user's first publish attempt on 2026-10-21
@@ -418,7 +418,7 @@ the menu button sits at the top right, `Try palette` is `Load palette from Coolo
 a new `Select theme` entry lists the three built-in themes and switches at once, and
 the default theme is now `purple-synthwave`. The user closed their unfinished second
 point on 2026-10-21 (nothing more to add; the link box keeps its grey placeholder hint).
-Next step: the user publishes 0.4.0 (the command is in CLAUDE.md, Commands) and tags `v0.4.0`; `origin/main` holds the version bump `316ee7d` (pushed 2026-10-25); then the spec of `time-plot`. The user proposed `header-gif` (a better README header GIF) on 2026-10-25; it needs approval and a spec. 0.3.0 is released (2026-10-22). The examples below were tried by the user on 2026-10-22 and are fine. The examples were: `uv run examples/d_editor/d7_series_colours.py` (the colour box and the small `x` beside each `series_N` name on the Plot, a dark colour for the red mark, Ctrl+Z, a reload; Save as PNG and Save as CSV in the Plot's card menu), `uv run examples/g_experiments/g3_mnist.py` (Start on `Train`, then Save as CSV and Save as PNG on the Plot; the PNG now comes from Python, so the first one takes about a second), `d6_auto_run.py` and the resize grip. The user revokes the exposed PyPI tokens (unconfirmed). The release is 0.3.0 (new runtime dependencies matplotlib, numpy and pillow, a new file format version). `wrap-module` is done and merged into `main` and pushed; the user's own try-out is still to come: `uv run python tools/build_wasm.py` if needed, then `uv run examples/h_wrapping/h1_numpy_ufuncs.py` (right-click, the `Numpy` flyout; Run) and `uv run examples/h_wrapping/h2_own_module.py`, and a read of `docs/wrapping.md`. `default-nodes` is done on `main` (2026-10-24; pushed, not released); the user tried `d8_default_nodes.py` on 2026-10-24 and said it looks good (the `DEFAULTS = False` half was not confirmed). `input-nodes` is done on `main` (2026-10-24, pushed); the user's own try-out is still to come: `uv run examples/d_editor/d9_slider.py`. The release 0.4.0 is prepared (2026-10-24: version bumped in `pyproject.toml` and `uv.lock`, `dist/element_51-0.4.0` wheel and sdist built, `tools/check_wheel.py` passed); the user publishes it, then tags `v0.4.0`. It carries `default-nodes` (scripts that list `PlotNode` now fail) and `input-nodes`. Next: the goal `time-plot` (approved, needs its spec), then `array-ports` (direction approved, replaces `Series`) and `auto-run-default`, each needing its approval and spec with `/zz-02-project-plan`. Done and pushed 2026-10-21 and 2026-10-22: `restructure-2`, `restructure-3`, `speed-up-frame` (task 3 skipped), `visual-ports`, `card-polish`, `job-nodes`, `job-isolation`, `plot-polish`, `auto-run` (ticking also runs once), `mnist-experiment`, `png-paper` (its PGFPlots PNG was replaced the same day), `card-resize`, `series-colour`, `save-as-csv`, `matplotlib-png`, the notebooks `editing`, `server_and_protocol`, `mnist_example` and `figures` (nine in all), and the small requests `box-summaries`, `code-colours`, the source panel closing on Escape or a press outside (button says Close), the series box bare number with a hover text, the overlap fix (a card on top hides the boxes and ports under it), the lighter `purple-synthwave` card title, a contrast pair for the resize grip, and `certifi` 2026.10.19 (osv-scanner), the README GIF (`docs/images/mnist.gif`, 220 KB, now the top picture), 0.3.0 (published by the user, tagged `v0.3.0`) and `browser-tests` (`tools/run_browser_tests.py`, pre-push hook, `browser` job in `rust.yml`). GitHub CI, Docs and Rust and WASM passed for every push up to `af539ee` except that its CI run failed (three embedding tests, fixed in `1d3b0fd`: see DESIGN.md, Gotchas); CI, Docs and Rust and WASM passed for `678d4b9`, `644dd37` and `ab99a7e` (read 2026-10-23 with `gh run list --branch main --limit 6`). A push now takes about 57 s because the pre-push hook runs the notebooks and the browser walk-throughs. `vulture`, `pip-audit`, `gitleaks` and `osv-scanner` are installed globally (2026-10-22, approved); gitleaks found nothing in 258 commits.
+Next step: the user publishes 0.4.0 (the command is in CLAUDE.md, Commands) and tags `v0.4.0`; `origin/main` holds the version bump `c2b1724` (pushed 2026-10-25); then the spec of `time-plot`. The user proposed `header-gif` (a better README header GIF) on 2026-10-25; it needs approval and a spec. 0.3.0 is released (2026-10-22). The examples below were tried by the user on 2026-10-22 and are fine. The examples were: `uv run examples/d_editor/d7_series_colours.py` (the colour box and the small `x` beside each `series_N` name on the Plot, a dark colour for the red mark, Ctrl+Z, a reload; Save as PNG and Save as CSV in the Plot's card menu), `uv run examples/g_experiments/g3_mnist.py` (Start on `Train`, then Save as CSV and Save as PNG on the Plot; the PNG now comes from Python, so the first one takes about a second), `d6_auto_run.py` and the resize grip. The user revokes the exposed PyPI tokens (unconfirmed). The release is 0.3.0 (new runtime dependencies matplotlib, numpy and pillow, a new file format version). `wrap-module` is done and merged into `main` and pushed; the user's own try-out is still to come: `uv run python tools/build_wasm.py` if needed, then `uv run examples/h_wrapping/h1_numpy_ufuncs.py` (right-click, the `Numpy` flyout; Run) and `uv run examples/h_wrapping/h2_own_module.py`, and a read of `docs/wrapping.md`. `default-nodes` is done on `main` (2026-10-24; pushed, not released); the user tried `d8_default_nodes.py` on 2026-10-24 and said it looks good (the `DEFAULTS = False` half was not confirmed). `input-nodes` is done on `main` (2026-10-24, pushed); the user's own try-out is still to come: `uv run examples/d_editor/d9_slider.py`. The release 0.4.0 is prepared (2026-10-24: version bumped in `pyproject.toml` and `uv.lock`, `dist/element_51-0.4.0` wheel and sdist built, `tools/check_wheel.py` passed); the user publishes it, then tags `v0.4.0`. It carries `default-nodes` (scripts that list `PlotNode` now fail) and `input-nodes`. Next: the goal `time-plot` (approved, needs its spec), then `array-ports` (direction approved, replaces `Series`) and `auto-run-default`, each needing its approval and spec with `/zz-02-project-plan`. Done and pushed 2026-10-21 and 2026-10-22: `restructure-2`, `restructure-3`, `speed-up-frame` (task 3 skipped), `visual-ports`, `card-polish`, `job-nodes`, `job-isolation`, `plot-polish`, `auto-run` (ticking also runs once), `mnist-experiment`, `png-paper` (its PGFPlots PNG was replaced the same day), `card-resize`, `series-colour`, `save-as-csv`, `matplotlib-png`, the notebooks `editing`, `server_and_protocol`, `mnist_example` and `figures` (nine in all), and the small requests `box-summaries`, `code-colours`, the source panel closing on Escape or a press outside (button says Close), the series box bare number with a hover text, the overlap fix (a card on top hides the boxes and ports under it), the lighter `purple-synthwave` card title, a contrast pair for the resize grip, and `certifi` 2026.10.19 (osv-scanner), the README GIF (`docs/images/mnist.gif`, 220 KB, now the top picture), 0.3.0 (published by the user, tagged `v0.3.0`) and `browser-tests` (`tools/run_browser_tests.py`, pre-push hook, `browser` job in `rust.yml`). GitHub CI, Docs and Rust and WASM passed for every push up to `5bea6c0` except that its CI run failed (three embedding tests, fixed in `706edc9`: see DESIGN.md, Gotchas); CI, Docs and Rust and WASM passed for `685196e`, `d4b79f2` and `fd47f4a` (read 2026-10-23 with `gh run list --branch main --limit 6`). A push now takes about 57 s because the pre-push hook runs the notebooks and the browser walk-throughs. `vulture`, `pip-audit`, `gitleaks` and `osv-scanner` are installed globally (2026-10-22, approved); gitleaks found nothing in 258 commits.
 Tasks 34 (a picture on a card), 35 (a series and a one-line chart), 36 (rows that grow with links), 37 (Save as PNG) and 38 (accessibility and docs) are done: see DESIGN.md, Results and the spec's task 34
 outcome, and try it with `uv run python examples/g_experiments/g1_picture_and_plot.py`
 after `uv run python tools/build_wasm.py` (it now also shows a `training` node feeding two
@@ -444,7 +444,7 @@ Waiting on the user: their own try-out of goal
 page look and the palette box; they have looked at `a2_two_nodes` and said it
 looks good. The sharpness question below needs their screenshot.
 Nothing is uncommitted in this repo (checked 2026-10-22);
-`origin/main` was pushed up to `471c04f` on 2026-10-24 at the user's say-so (the 2026-10-23 audit follow-ups, the `default-nodes` and `input-nodes` goals; the audit follow-ups were: the `.gitignore` Icon line, the `tasks.json` exception in CLAUDE.md, two Conclusions cells, the unused `WHITE` constant, the notes update).
+`origin/main` was pushed up to `5d5f73a` on 2026-10-24 at the user's say-so (the 2026-10-23 audit follow-ups, the `default-nodes` and `input-nodes` goals; the audit follow-ups were: the `.gitignore` Icon line, the `tasks.json` exception in CLAUDE.md, two Conclusions cells, the unused `WHITE` constant, the notes update).
 No local branch is left but `main`: every merged branch was deleted at the user's say-so
 (the last seven, `wrap-module` and the six branches of the 2026-10-23 follow-ups, on 2026-10-23; before that `browser-tests`, `release-0.3.0`, `embed-examples` and the remote Dependabot `setup-uv-10.3.0`, on 2026-10-22).
 In `~/Functions`, the VS Code profile settings and the project template
@@ -488,7 +488,7 @@ Measured 2026-10-20 after the palette goal, Apple silicon, Python 3.13:
     `rust/element-51-web/src/lib.rs` 480, `tools/compress_images.py` 470,
     `rust/element-51-core/tests/layout.rs` 405); modules over five imports still 2.
 - Structure, measured 2026-10-21 for `restructure-2` (`tools/measure_structure.py`,
-    branch `restructure-2` at `4c80f9e`): 121 tracked files, 27,405 lines; 24 files over 400 lines, of which 13 are
+    branch `restructure-2` at `05adc80`): 121 tracked files, 27,405 lines; 24 files over 400 lines, of which 13 are
     source and 11 are tests (source: web `draw.rs` 932, `a11y_ui.rs` 826,
     `menu_ui.rs` 805, `lib.rs` 703, core `access.rs` 583, `theme.rs` 561,
     `model.rs` 539, `engine.py` 502, `run_notebooks.py` 495 and
@@ -613,7 +613,7 @@ Measured 2026-10-20 after the palette goal, Apple silicon, Python 3.13:
     Cmd+Z restores them, and Escape or a click elsewhere closes it.
 
 - Structure, measured 2026-10-22 for `restructure-3` (`tools/measure_structure.py --jscpd`, on
-    `main` at `b5a2632` plus the notes commit): 145 tracked files, 30,898 lines; 23 files over 400
+    `main` at `b563658` plus the notes commit): 145 tracked files, 30,898 lines; 23 files over 400
     lines (11 tests, 12 not: core `theme.rs` 568, `model.rs` 558, `display.rs` 454, web `input.rs`
     464, `engine.py` 502, `nodes.py` 473, `jobs.py` 438, `session.py` 435, the example `g3_mnist.py`
     806, and the template copies `run_notebooks.py` 495 and `compress_images.py` 483); 18 modules
@@ -810,7 +810,7 @@ None open.
 ## Known problems
 
 - Audit of 2026-10-24 (`/zz-02-audit`, then called `/zz-11-audit`) left these open: `virtualenv` 21.14.11 in `uv.lock` has GHSA-cx6f-vjhg-g3cc (CVSS 7.1, fixed in 21.14.13; a transitive dev tool of pre-commit; Dependabot PR 4 or `uv lock --upgrade-package virtualenv` clears it, the user decides); the skills `/py-01-compliance`, `/py-02-docs` and `/py-03-notebooks` had a newer standard than their last run here (run them); CLAUDE.md line "Never publish to PyPI or crates.io" repeats the global rule (project-setup item 1); the Current state paragraph of this file is one long block instead of a single next step (project-setup item 2). Not run in that audit: the README example (it starts a server), `uv build` in a fresh clone (needs the WASM build) and the local docs build.
-- The README header changed on 2026-10-25 in commits by the user (`3c33617`, `a8d9497`: the logo inside the name heading) and in `7458afc` (the GIF inside the centered block, absolute `raw.githubusercontent.com` URL so PyPI shows it). How GitHub renders it was not looked at.
+- The README header changed on 2026-10-25 in commits by the user (`b10bd31`, `4749ffa`: the logo inside the name heading) and in `8c17d2a` (the GIF inside the centered block, absolute `raw.githubusercontent.com` URL so PyPI shows it). How GitHub renders it was not looked at.
 - `jscpd` 5.4.2 (Homebrew, installed 2026-10-24 at the user's approval) finds 1 clone over `src`, the two Rust
     crates and `tools` (11 lines, 0.06% of 17,799): `rust/element-51-web/src/fields_ui.rs:171-181` and
     `swatch_ui.rs:196-206`. It came with the series-colour and wrap work after `restructure-3` measured 0.
@@ -873,7 +873,7 @@ None open.
     the last state change, not at the last report (the tree is rebuilt on a state change only).
 - The redraw time at 200 nodes (`tools/bench_page.js`) is 1.3 to 1.6 ms per wheel event (1.54 median on 2026-10-21 after the last visual-ports task) in
     the browser pane today (1024 by 768 CSS pixels at device ratio 2; measured 2026-10-21 on
-    `main` before task 34, with it, and at `e90563a` before the accessibility work), not the
+    `main` before task 34, with it, and at `bb39006` before the accessibility work), not the
     0.21 to 0.22 ms recorded on 2026-10-20 (Baseline). The cause is not found; it is not
     task 34 or the accessibility work. With 12 picture cards in view it is 2.3 to 2.8 ms,
     and drawing the pictures adds nothing measurable, so the spec's budget of 1.0 ms for
@@ -894,9 +894,9 @@ None open.
 - Without a build, `asgi_app()` fails at start (the `web/` folder is missing);
     the tests avoid this with a fake folder. The workflows ran on GitHub for the
     first time on 2026-10-21 (see the results in DESIGN.md, Results); every push
-    from `527571e` to `3c67a10` passed CI, Docs and Rust and WASM (read 2026-10-21).
-    The push `825a608` (the property tests, the first run that installs `hypothesis`) passed CI,
-    Docs and Rust and WASM, and so did every push after it up to `916243c` (read 2026-10-21 with
+    from `d871b5b` to `e914dec` passed CI, Docs and Rust and WASM (read 2026-10-21).
+    The push `e7a65df` (the property tests, the first run that installs `hypothesis`) passed CI,
+    Docs and Rust and WASM, and so did every push after it up to `fe9ea30` (read 2026-10-21 with
     `gh run list --limit 9`).
 - `element-51-web` has no native test of its own; the Rust canvas and page are tested through the
     core crate and the five Chromium walk-throughs (`tools/run_browser_tests.py`, 174 rows), and
