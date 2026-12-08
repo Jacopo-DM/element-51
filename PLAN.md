@@ -8,7 +8,7 @@ format: plan-tree 1
 
 Work that no goal planned: problems, checks and small additions.
 
-- done: 0 since 2026-12-08
+- done: 0 since 2026-12-08, closed G0T45 to G0T55, of them dropped G0T45 to G0T55
 
 - G0T1 publish 0.4.0 and tag it
   - status: proposed, waits for the user to publish
@@ -240,62 +240,21 @@ Work that no goal planned: problems, checks and small additions.
   - priority: 3
   - check: `uv run --locked pytest --no-cov -q tests/test_server.py -k without_a_build`
   - note: was a known problem. Without a build, `asgi_app()` fails at start because the `web/` folder is missing. The tests avoid this with a fake folder.
-- G0T45 remove the one copied piece of code
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. jscpd finds 0 clones.
-  - files: rust/element-51-web/src/fields_ui.rs, rust/element-51-web/src/swatch_ui.rs
-  - note: was a known problem, left alone on purpose as too small. jscpd 5.4.2 finds 11 lines (0.06% of 17,799), `fields_ui.rs:171-181` and `swatch_ui.rs:196-206`, from the series-colour and wrap work.
-- G0T46 give the web crate tests of its own
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. `cargo test` runs at least one test of `element-51-web`.
-  - note: was a known problem. The canvas and page are tested through the core crate and the five Chromium walk-throughs (174 rows), and the rest by hand.
-- G0T47 share one graph between several server workers
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. Two workers show the same graph.
-  - note: was a known problem. There is one `App` per process, so several workers would each hold their own graph.
-- G0T48 keep the undo history over a reload
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. Reload the page, press Ctrl+Z. The last edit is undone.
-  - note: was a known problem. The history is per page, and edits by other pages or scripts are not in it (DESIGN.md, undo and redo).
-- G0T49 report the broken rust-lld upstream
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. An issue is open on rustup or Rust.
-  - note: was a known problem. The WASM build works around it (CLAUDE.md, Things that bite).
-- G0T50 move the last fixed sizes into the theme
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. The 1 px borders, the banner and search-box paddings, the Run triangle and the letter spacing come from the theme.
-  - note: was a known problem (DESIGN.md, task 22).
-- G0T51 shrink the WASM file with wasm-opt
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. The WASM file is smaller than 706 KB and the walk-throughs pass.
-  - note: was a Tier 3 item. No size budget was set.
-- G0T52 add the extras that series-colour left out
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. You chose which to build, and those work.
-  - note: was Tier 3 of `series-colour`. A live preview while the colour window is open, a hex text box, a Python call `app.set_colour` (`app.apply(SetColour(...))` works), a colour for anything but a series line.
-- G0T53 add the extras that save-as-csv left out
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. You chose which to build, and those work.
-  - note: was Tier 3 of `save-as-csv`. A choice of separator or decimal mark, a CSV of a picture's pixels, copy to the clipboard.
-- G0T54 add the extras that matplotlib-png left out
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. You chose which to build, and those work.
-  - note: was Tier 3 of `matplotlib-png` and a known problem. A PDF or SVG file, a figure size or style choice, log axes (a chart has no log mode), a title, axis names (a series carries none, so the x label is the fixed word `index`).
-- G0T55 add the extras that wrap-module left out
-  - status: dropped 2026-12-08
-  - priority: 3
-  - check: user. You chose which to build, and those work.
-  - note: was Tier 3 of `wrap-module`. Sub-menus by kind such as trig and bitwise (numpy gives no grouping that a program can read), a name prefix for a clash such as `add`, a test with `scipy.special` (scipy is not a dependency).
+- G0T56 update the packages that have security warnings
+  - status: proposed
+  - priority: 1
+  - check: `osv-scanner scan --lockfile uv.lock --lockfile rust/Cargo.lock`
+  - files: uv.lock, rust/Cargo.lock, rust/element-51-core/Cargo.toml
+  - cost: 1 to 2 hours
+  - note: found on 2026-12-08 with osv-scanner. Only `serde_json` 1.0.154 ships with element-51, in the WASM file (RUSTSEC-2026-0649 and 0650, fixed in 1.0.157; it is pinned with `=` in `rust/element-51-core/Cargo.toml`). The rest are tools: filelock 4.2.4, virtualenv (G0T3), opentelemetry-api 1.45.1, soupsieve 3.0.3 (needs 4.0.0) and tornado 6.5.10. GitHub's Dependabot alerts are off for this repo. Its weekly pull requests for Python packages close unmerged, and https://github.com/Jacopo-DM/element-51/pull/2 (setup-uv 10.3.0 to 10.4.0) is open and passes.
+- G0T57 fix the logo's address in the README and build 0.4.0 again
+  - status: proposed
+  - priority: 1
+  - needs: G0T56
+  - check: `uv run --locked python tools/check_wheel.py && python3 -c "import glob, zipfile; z = zipfile.ZipFile(glob.glob('dist/element_51-0.4.0-*.whl')[0]); t = z.read('element_51-0.4.0.dist-info/METADATA').decode(); assert 'raw.githubusercontent.com/Jacopo-DM/element-51/main/docs/logo.png' in t"`
+  - files: README.md
+  - cost: about 10 minutes
+  - note: the files in `dist/` date from 2026-10-24, before the README's new header, so PyPI would show the old README. The header shows `docs/logo.png` by a relative path, which PyPI cannot show (DESIGN.md, Gotchas). A version on PyPI cannot be replaced, so do this before G0T1.
 
 ### G1 skeleton
 
@@ -396,7 +355,9 @@ The README has a better header GIF. The current one (`docs/images/mnist.gif`, 72
 
 ## Current state
 
-0.3.0 (2026-10-22) is the newest version on PyPI. `pyproject.toml` says 0.4.0, which is prepared but not published (checked 2026-12-08). On 2026-12-03 the history was rewritten to drop the Claude co-author lines, so commit IDs in older notes outside this repo are out of date. CI, Docs and Rust and WASM passed on GitHub for `5b5b69b` (2026-12-07). The docs are live at https://jacopo-dm.github.io/element-51/. Every push needs the user's say-so (CLAUDE.md). A version number on PyPI cannot be reused.
+0.3.0 (2026-10-22) is the newest version on PyPI. `pyproject.toml` says 0.4.0, which is prepared but not published (checked 2026-12-08). On 2026-12-03 the history was rewritten to drop the Claude co-author lines, so commit IDs in older notes outside this repo are out of date. CI, Docs and Rust and WASM passed on GitHub for `5b5b69b` (2026-12-07). The docs are live at https://jacopo-dm.github.io/element-51/. Every push needs the user's say-so (CLAUDE.md). A version number on PyPI cannot be reused. dreamland (`2xx_libs/207_dreamland`) can show this editor's canvas since 2026-12-07 (its goal G7, built in its own repo).
+
+On 2026-12-08 the user had this plan converted, approved it, and asked for planning only: no task starts until they say so. The planning talk is not over. The questions that were to come next are under Open questions, marked "Planning". They go to the user as a page of option cards.
 
 ## Baseline
 
@@ -564,7 +525,6 @@ Measured 2026-10-20 after the palette goal, Apple silicon, Python 3.13:
 
 Oldest first.
 
-- The user had a question about sharpness that needed their screenshot. The text of the question is lost. Is it still open?
 - G3: how large may an array on the wire be (a `Series` is 100,000 values)?
 - G3: is a 2-D array shown as a picture or as a table?
 - G3: does the file format need a change? A saved file holds no port types (only values, positions, links and series colours keyed by input name), so maybe none. The spec checks this.
@@ -574,6 +534,10 @@ Oldest first.
 - G5: what type is the `tick` port, a counter `int` from the Clock or a new port kind?
 - G5: does a Run press also append a point? Recommended: yes, it is a run.
 - G5: how many points does the history hold?
+- Planning: which of G3, G4 and G6 become approved? G5 is approved already.
+- Planning: is 0.4.0 refreshed before the user publishes it (G0T56 and G0T57), or published as it was built in October? Recommended: refreshed.
+- Planning: are the fixes G0T4 to G0T7 approved? Recommended: yes, with bool inputs for the four `logical_*` nodes, and NaN shown as `nan`.
+- Planning: does the user want anything new from element-51?
 
 ## Old records
 

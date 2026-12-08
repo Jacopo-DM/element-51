@@ -1717,6 +1717,8 @@ public area has a notebook or a row saying none yet", and a test keeps it true.
     (4.6:1), because the user found the grey title text hard to read (2026-10-22). The other
     grey text (`label` 4.6:1 on the card, `text_dim`, `placeholder` 3.7:1) was left: the user
     then said the text looks good.
+    This also closed their report of 2026-10-20 that text was blurry: they named the grey title
+    text as the cause.
 
 - default-nodes (2026-10-23): the tree is `Default nodes` (`Input nodes`, `Output nodes`,
     `Triggers`) and `User defined nodes`; one switch `defaults=False` for all groups; with
@@ -2173,13 +2175,29 @@ have to go through `tools/compress_images.py`).
 
 - A readout when the mouse is over a chart (`plot-polish`, 2026-10-21): it was offered, and the
     user did not want it.
-- Eleven small tasks (G0T45 to G0T55, dropped by the user on 2026-12-08; PLAN.md has the detail
-    of each). Claude proposed the drop because none was worth its work: the copied code is 11
-    lines (T45); the core crate's tests and the Chromium walk-throughs test the web crate (T46);
-    nobody has asked for several server workers (T47), undo after a reload (T48) or the extras
-    of series-colour, save-as-csv, matplotlib-png and wrap-module (T52 to T55); the build works
-    around the broken rust-lld (T49); the fixed sizes do no harm (T50); and no size budget was
-    set for the WASM file (T51).
+- Eleven small tasks (G0T45 to G0T55), dropped by the user on 2026-12-08 because Claude advised
+    that none was worth its work:
+    - Removing the one copied piece of code (T45): it is 11 lines (jscpd 5.4.2, 0.06% of 17,799),
+        `fields_ui.rs:171-181` and `swatch_ui.rs:196-206`.
+    - Tests inside `element-51-web` (T46): the core crate's tests and the five Chromium
+        walk-throughs (174 rows) cover the canvas and the page, and the rest is checked by hand.
+    - One graph shared by several server workers (T47): there is one `App` per process, so each
+        worker would hold its own graph. Nobody has asked for it.
+    - Undo after a reload (T48): the history is per page, and edits by other pages or scripts are
+        not in it.
+    - Reporting the broken `rust-lld` upstream (T49): `tools/build_wasm.py` works around it.
+    - Theme keys for the last fixed sizes (T50): the 1 px borders, the banner and search-box
+        paddings, the Run triangle and the letter spacing.
+    - A `wasm-opt` pass on the 706 KB WASM file (T51): no size budget was set.
+    - Extras of series-colour (T52): a live preview while the colour window is open, a hex text
+        box, a Python call `app.set_colour` (`app.apply(SetColour(...))` works), a colour for
+        anything but a series line.
+    - Extras of save-as-csv (T53): a choice of separator or decimal mark, a CSV of a picture's
+        pixels, copy to the clipboard.
+    - Extras of matplotlib-png (T54): a PDF or SVG file, a figure size or style choice, log axes, a
+        title, axis names (a series carries none, so the x label is the fixed word `index`).
+    - Extras of wrap-module (T55): sub-menus by kind, a name prefix for a clash such as `add`, a
+        test with `scipy.special`.
 
 ## Results
 
