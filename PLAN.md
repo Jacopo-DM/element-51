@@ -13,8 +13,9 @@ Work that no goal planned: problems, checks and small additions.
 - G0T1 publish 0.4.0 and tag it
   - status: proposed, waits for the user to publish
   - priority: 1
+  - needs: G0T57
   - check: `git ls-remote --exit-code origin refs/tags/v0.4.0`
-  - note: was the next step in Current state. The user publishes, never Claude (the command is in CLAUDE.md, Commands), then `v0.4.0` is tagged on the version bump `c2b1724`. 0.4.0 carries `default-nodes` (a script that lists `PlotNode` now fails) and `input-nodes`. The wheel and sdist in `dist/` were built on 2026-10-24 and `tools/check_wheel.py` passed.
+  - note: was the next step in Current state. The user publishes, never Claude (the command is in CLAUDE.md, Commands), then `v0.4.0` is tagged on the commit that G0T57 builds from. 0.4.0 carries `default-nodes` (a script that lists `PlotNode` now fails) and `input-nodes`. The user decided on 2026-12-08 to build 0.4.0 again first (G0T57).
 - G0T2 revoke the two exposed PyPI tokens
   - status: proposed, waits for the user
   - priority: 1
@@ -27,23 +28,23 @@ Work that no goal planned: problems, checks and small additions.
   - files: uv.lock
   - note: was a known problem (audit of 2026-10-24). `uv.lock` holds virtualenv 21.14.11, which has GHSA-cx6f-vjhg-g3cc (CVSS 7.1, fixed in 21.14.13). It is a tool that pre-commit needs, not part of the library. `uv lock --upgrade-package virtualenv` clears it. The user decides.
 - G0T4 let a bool output feed the four logical ufunc nodes
-  - status: proposed
+  - status: approved
   - priority: 2
   - check: `uv run --locked pytest --no-cov -q tests/test_wrap_ufuncs.py -k isnan_feeds_logical_not`
   - files: src/element_51/wrap.py, docs/wrapping.md
-  - note: was a known problem. `logical_and`, `logical_or`, `logical_xor` and `logical_not` take floats, because the scan takes the first all-float64 loop, and a bool output cannot link to a float input (only int to float links), so `isnan` into `logical_not` cannot be wired. Either a bool-first rule for those four or letting bool feed float would change behaviour, so the user decides.
+  - note: was a known problem. `logical_and`, `logical_or`, `logical_xor` and `logical_not` take floats, because the scan takes the first all-float64 loop, and a bool output cannot link to a float input (only int to float links), so `isnan` into `logical_not` cannot be wired. The user decided on 2026-12-08 that the four take bool inputs. Links that feed numbers into them must then be redrawn by hand.
 - G0T5 show NaN and infinity on a card
-  - status: proposed
+  - status: approved
   - priority: 2
   - check: `uv run --locked pytest --no-cov -q tests/test_protocol.py -k nan_outcome`
-  - note: was a known problem. A node that returns NaN or infinity as a float is sent as JSON `null` (the default of pydantic), so the browser would show `null`. Checked on 2026-10-19 with a `NodeOutcome` record, not handled.
+  - note: was a known problem. A node that returns NaN or infinity as a float is sent as JSON `null` (the default of pydantic), so the browser would show `null`. Checked on 2026-10-19 with a `NodeOutcome` record, not handled. The user decided on 2026-12-08 that NaN shows as `nan`.
 - G0T6 stop a browser edit and a script edit from taking the same node id
-  - status: proposed
+  - status: approved
   - priority: 2
   - check: `uv run --locked pytest --no-cov -q tests/test_session.py -k same_node_id`
   - note: was a known problem. The browser picks ids from its own copy. Python refuses the later edit, and the browser may or may not show the reason, depending on whether the snapshot that makes the edit moot arrives first.
 - G0T7 let a text input be set to the empty string
-  - status: proposed
+  - status: approved
   - priority: 2
   - check: `uv run --locked python tools/run_browser_tests.py --only uiKeysEmptyText`
   - note: was a known problem. An empty input box means "use the default". The walk-through in the check does not exist yet.
@@ -241,14 +242,14 @@ Work that no goal planned: problems, checks and small additions.
   - check: `uv run --locked pytest --no-cov -q tests/test_server.py -k without_a_build`
   - note: was a known problem. Without a build, `asgi_app()` fails at start because the `web/` folder is missing. The tests avoid this with a fake folder.
 - G0T56 update the packages that have security warnings
-  - status: proposed
+  - status: approved
   - priority: 1
   - check: `osv-scanner scan --lockfile uv.lock --lockfile rust/Cargo.lock`
   - files: uv.lock, rust/Cargo.lock, rust/element-51-core/Cargo.toml
   - cost: 1 to 2 hours
   - note: found on 2026-12-08 with osv-scanner. Only `serde_json` 1.0.154 ships with element-51, in the WASM file (RUSTSEC-2026-0649 and 0650, fixed in 1.0.157; it is pinned with `=` in `rust/element-51-core/Cargo.toml`). The rest are tools: filelock 4.2.4, virtualenv (G0T3), opentelemetry-api 1.45.1, soupsieve 3.0.3 (needs 4.0.0) and tornado 6.5.10. GitHub's Dependabot alerts are off for this repo. Its weekly pull requests for Python packages close unmerged, and https://github.com/Jacopo-DM/element-51/pull/2 (setup-uv 10.3.0 to 10.4.0) is open and passes.
 - G0T57 fix the logo's address in the README and build 0.4.0 again
-  - status: proposed
+  - status: approved
   - priority: 1
   - needs: G0T56
   - check: `uv run --locked python tools/check_wheel.py && python3 -c "import glob, zipfile; z = zipfile.ZipFile(glob.glob('dist/element_51-0.4.0-*.whl')[0]); t = z.read('element_51-0.4.0.dist-info/METADATA').decode(); assert 'raw.githubusercontent.com/Jacopo-DM/element-51/main/docs/logo.png' in t"`
@@ -294,18 +295,44 @@ The user has looked at the menus.
 A port can carry an array of any shape and dtype, in place of `Series`, and numpy arrays (and other tensor types through the same adapter interface) convert to and from it. The draft of the success measure is in DESIGN.md (Specs, array-ports). It builds on `wrap-module`, which is done.
 
 - kind: new behaviour
-- status: proposed, the user approved the direction on 2026-10-22
+- status: approved
 - added: 2026-10-22
 - check: user. The MNIST example draws its Plot from an `Array`, `sin` from the Numpy menu takes a whole array, and a graph saved by 0.3.0 looks the same after loading.
+
+#### G3S1 arrays
+
+Arrays travel over links. The spec splits this into smaller subgoals.
+
+- status: proposed
+- check: user. The MNIST example draws its Plot from an `Array`, `sin` from the Numpy menu takes a whole array, and a graph saved by 0.3.0 looks the same after loading.
+
+- G3T1 write the spec of array-ports
+  - status: proposed
+  - priority: 2
+  - check: user. Approve the spec in DESIGN.md and the subgoals.
+  - files: DESIGN.md
 
 ### G4 auto-run-default
 
 `Run automatically` is ticked when the page loads, in place of unticked. The draft of the success measure is in DESIGN.md (Specs, auto-run-default).
 
 - kind: new behaviour
-- status: proposed
+- status: approved
 - added: 2026-10-23
 - check: `uv run --locked python tools/run_browser_tests.py --only uiKeysAutoDefault`
+
+#### G4S1 ticked
+
+The box is ticked when the page loads.
+
+- status: proposed
+- check: `uv run --locked python tools/run_browser_tests.py --only uiKeysAutoDefault`
+
+- G4T1 write the spec of auto-run-default
+  - status: proposed
+  - priority: 2
+  - check: user. Approve the spec in DESIGN.md and the subgoals.
+  - files: DESIGN.md
 
 ### G5 time-plot
 
@@ -349,15 +376,22 @@ A Slider whose `tick` input is linked to a Clock runs the graph only at the tick
 The README has a better header GIF. The current one (`docs/images/mnist.gif`, 720 px wide, 17 s) looks soft when stretched to the full width of the README. The user records the page (macOS Cmd+Shift+5) and `ffmpeg` converts it.
 
 - kind: new behaviour
-- status: proposed
+- status: approved
 - added: 2026-10-25
+- check: user. The GIF at the top of the README on GitHub looks sharp.
+
+#### G6S1 recording
+
+The user's new recording replaces the GIF.
+
+- status: proposed
 - check: user. The GIF at the top of the README on GitHub looks sharp.
 
 ## Current state
 
 0.3.0 (2026-10-22) is the newest version on PyPI. `pyproject.toml` says 0.4.0, which is prepared but not published (checked 2026-12-08). On 2026-12-03 the history was rewritten to drop the Claude co-author lines, so commit IDs in older notes outside this repo are out of date. CI, Docs and Rust and WASM passed on GitHub for `5b5b69b` (2026-12-07). The docs are live at https://jacopo-dm.github.io/element-51/. Every push needs the user's say-so (CLAUDE.md). A version number on PyPI cannot be reused. dreamland (`2xx_libs/207_dreamland`) can show this editor's canvas since 2026-12-07 (its goal G7, built in its own repo).
 
-On 2026-12-08 the user had this plan converted, approved it, and asked for planning only: no task starts until they say so. The planning talk is not over. The questions that were to come next are under Open questions, marked "Planning". They go to the user as a page of option cards.
+On 2026-12-08 the user had this plan converted, approved it, and asked for planning only: no task starts until they say so. The same day they approved the goals G3, G4 and G6 and the tasks G0T4 to G0T7, G0T56 and G0T57, and they have no new ideas. Next: G5's spec first, then the specs and subgoals of G3 and G4. G6 waits for the user's recording. The subgoals of G3, G4 and G6 are drafts that the user has not seen.
 
 ## Baseline
 
@@ -529,15 +563,11 @@ Oldest first.
 - G3: is a 2-D array shown as a picture or as a table?
 - G3: does the file format need a change? A saved file holds no port types (only values, positions, links and series colours keyed by input name), so maybe none. The spec checks this.
 - G4: does `serve(auto_run=False)` let a host keep the old start? Nobody has asked for it, so not by default. A job node must never start by itself.
-- The proposed order is G5 first, then G3 and G4. Is it right? G4 and G5 touch the same files (the run triggers and `autorun.rs`).
+- G5 comes first. Does G3 or G4 come next? Proposed: G3. G4 and G5 touch the same files (the run triggers and `autorun.rs`).
 - G5: how does a job trigger a run of the graph? Today the engine runs a node after a job only when the job ends, so this is new.
 - G5: what type is the `tick` port, a counter `int` from the Clock or a new port kind?
 - G5: does a Run press also append a point? Recommended: yes, it is a run.
 - G5: how many points does the history hold?
-- Planning: which of G3, G4 and G6 become approved? G5 is approved already.
-- Planning: is 0.4.0 refreshed before the user publishes it (G0T56 and G0T57), or published as it was built in October? Recommended: refreshed.
-- Planning: are the fixes G0T4 to G0T7 approved? Recommended: yes, with bool inputs for the four `logical_*` nodes, and NaN shown as `nan`.
-- Planning: does the user want anything new from element-51?
 
 ## Old records
 
