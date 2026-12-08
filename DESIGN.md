@@ -2285,6 +2285,9 @@ have to go through `tools/compress_images.py`).
 
 ## Gotchas
 
+- `cargo install` does not always write to `~/.cargo/bin`. In the container of `legion-ci`, it writes to
+    `/usr/share/rust/.cargo/bin`, so `rust.yml` failed there on 2026-12-08 while it passed on GitHub.
+    The workflow now finds `wasm-bindgen` with `command -v`.
 - `ruff format` formats the Python blocks inside `docs/*.md` too, so a hand-aligned trailing comment in a
     docs code block is collapsed (seen on `docs/visual-ports.md`, 2026-10-24). Write the block as ruff
     would, or run `uv run --locked ruff format` before the commit and keep what it changes.
