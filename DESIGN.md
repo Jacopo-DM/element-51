@@ -11,7 +11,22 @@ runs the nodes.
 
 Users: Python authors who want a node-editor GUI for their own node types.
 
-Acceptance criteria: the six tests listed under goal `skeleton` in PLAN.md.
+Acceptance criteria (each is a test; all six are met):
+
+1. `@node` on a typed function and a pydantic `Node` subclass each appear
+    as a node type in the browser palette.
+2. In the browser, two nodes can be added and linked; a link between
+    incompatible port types (float to str) is refused by the Rust engine.
+3. After editing, `app.graph` in Python holds the same nodes and links,
+    and `app.run()` returns the computed value.
+4. `uv run examples/a_basics/a2_two_nodes.py` starts a local server, opens the
+    page, and stops cleanly on Ctrl+C.
+5. A function returning a pydantic model (e.g. `-> DivMod` with fields `q`
+    and `r`) shows one output port per field; a link from either port
+    works and `app.run()` passes the right value on.
+6. `app.save("g.json")` writes nodes, links and positions with a format
+    version field, and `app.load("g.json")` restores the same graph in
+    Python and in the browser.
 
 Non-goals: multi-user live editing, static export without Python, hosted or
 remote deployment (binds to 127.0.0.1 only), mobile and touch, a binary
@@ -74,7 +89,27 @@ in-app browser against the running example.
 
 ### antimony-theme spec (approved 2026-10-19)
 
-Goal and criteria are in PLAN.md (approved). This is the architecture for them.
+The criteria (approved; each is a test, except 1, which the user judges):
+
+1. Side by side with the reference screenshots (kept outside the repo),
+    you accept the default dark theme: charcoal node cards with a grey
+    header bar (id left, type name right, menu icon), right-aligned
+    labels with dark value boxes, a greyed placeholder on a linked input,
+    type-coloured port squares (orange numbers, olive green for others),
+    smooth S-curve wires, a dark dot-grid canvas, a light outline on the
+    selected node.
+2. All colours, sizes and fonts come from one `Theme` definition in
+    `element-51-core`; no colour literal appears in the drawing code.
+3. Two themes ship: `antimony` (dark, default) and `antimony-light`
+    (light grey canvas). `bay.serve(theme="antimony-light")` shows the
+    light one; an unknown name raises an error naming the valid ones.
+4. Right-click opens a nested category menu in the Antimony style; typing
+    filters across all categories. `@node(category="Math")` and the
+    pydantic class form both set the category.
+5. `README.md` credits Antimony and Matt Keeter with a link, and says the
+    look is inspired by it. No Antimony image or code is in the repo.
+
+This is the architecture for them.
 The user approved it as written, with three choices: (1) rows are stacked like
 Antimony (the first option under "Layout change"); (2) the header icon opens a
 small menu when clicked, which is new task 18, after task 12; (3) the theme is
@@ -186,7 +221,7 @@ theme, with the credit in the README.
     https://vimeo.com/125111378, and screenshots in `~/Downloads/antimony_pics/`
     (the app window with the right-click menu, a Cube minus Circle example, and a
     large graph on a near-black canvas).
-- What the screenshots show, beyond the list under criterion 1 in PLAN.md: the
+- What the screenshots show, beyond the list under criterion 1 of the spec: the
     app canvas is near-black with a faint dot grid, while the website figures use
     a light grey canvas, so both themes exist (task 13). Every input row has a
     right-aligned label and a dark rounded value box; a linked input shows a
@@ -1114,6 +1149,72 @@ Non-goals: a slider for integers, a step or log-scale option, a vertical slider,
 - Rewrites: `a3_arithmetic.py` uses `Float` in place of `three` and `four` (the `three`
     fan-out stays); `docs/` says what the input nodes are; the notebook
     `nodes_and_running.ipynb` gets a section; a new example `d9_slider.py`.
+
+### array-ports (goal text of 2026-10-22, not specified yet)
+
+- Goal: a port can carry an array of any shape and dtype, in place of `Series`, and
+    numpy arrays (and other tensor types through the same adapter interface) convert
+    to and from it. Depends on `wrap-module`.
+- Kind: new behaviour.
+- Success measure (a draft; the spec makes each testable):
+    1. A new port kind `Array` carries its shape, dtype and values; `Series` is removed
+        (the user's choice, 2026-10-22: two kinds that nearly do the same thing are
+        not wanted). `Plot`, the job reports and the MNIST example use `Array`.
+    2. A parameter or return hinted `NDArray[...]` becomes an `Array` port, and the
+        ufunc nodes of `wrap-module` take and return arrays; a user's functions keep
+        their numpy hints and run as plain Python.
+    3. An adapter interface (a `Protocol`) lets another library register a converter;
+        a test uses a stand-in tensor class. PyTorch is not shipped or installed.
+    4. The card shows an array (shape and dtype; 1-D as the line chart as now; 2-D
+        as a picture or a table: to decide in the spec), the hidden tree describes
+        it, every part is keyboard reachable and AA in all themes.
+    5. Files saved by 0.3.0 (format version 4) still load, and a graph with a Plot
+        looks the same after loading.
+
+### auto-run-default (goal text of 2026-10-23, not specified yet)
+
+- Goal: `Run automatically` is ticked when the page loads, in place of unticked.
+- Kind: new behaviour.
+- Success measure (a draft): a fresh page runs the graph once at load and again
+    300 ms after each change that alters a result; the box can still be unticked;
+    a graph with a slow node does not run it on every keystroke (the 300 ms rule
+    stays). The walk-throughs `uiKeys*` and the Rust `autorun.rs` tests that
+    assume an unticked start change with it.
+- Status: asked for by the user 2026-10-23 ("can we have it on by default"). Not
+    specified, not approved to start. Known cost: `auto-run` was built as
+    "unticked at every load" and Run is disabled while it is ticked, so the
+    default also hides the Run button at first look.
+
+### time-plot (goal text of 2026-10-24, not specified yet)
+
+- Goal: a `Plot` keeps its history across runs, a `Clock` node triggers runs at
+    a rate, and the slider's `tick` input chooses between sampling at every
+    change and sampling at the clock's rate, so a moving slider draws its path
+    over time. Split from the user's `variable-node` idea on 2026-10-24; depends
+    on `input-nodes`.
+- Kind: new behaviour.
+- Success measure (a draft; the spec makes each testable):
+    1. A `Plot` appends one point per linked input at every run and keeps them
+        (the user's choice: the history is kept in Python, in the `App`): after a
+        slider moved through 0, 1, 2, 3, 4, 5 with `Run automatically` ticked, the
+        line has 6 points. The x axis is the sample number (the user's choice).
+    2. A card menu action `Clear history` empties it; Save as CSV and Save as PNG
+        export the whole history; a page reload keeps it; a history longer than a
+        limit (to set in the spec) drops its oldest points, and the card says so.
+    3. `Clock` is a job node (the user's choice) under `Default nodes/Triggers`
+        with a `rate` (per second), Start and Stop; each tick runs the graph once.
+        It keeps sampling with the browser closed.
+    4. The Slider has a `tick` input. Left unlinked, the graph runs at every
+        change as in `input-nodes`; linked to a Clock, a change of the slider no
+        longer runs it and only the ticks do, so the Plot samples at the rate.
+    5. A new example: a Slider from -10 to 10 into a `Plot`, and the same Slider
+        into numpy's `sin` and a second `Plot`; moving the slider, with and
+        without a Clock, draws the path of the slider in one and its sine in the
+        other.
+    6. A saved graph loads again with the clock links; the history is not saved
+        in the file (recommended; the CSV is the export).
+    7. Keyboard reachable and AA in all themes; the hidden tree says how many
+        points a plot holds.
 
 ## Decisions
 
@@ -2069,6 +2170,9 @@ have to go through `tools/compress_images.py`).
     would have to change its ports. (3) Clamping a slider value silently in Python: a
     value outside the range is an input the user should see as an error. (4) One undo step
     per `input` event: a drag would take hundreds of undos.
+
+- A readout when the mouse is over a chart (`plot-polish`, 2026-10-21): it was offered, and the
+    user did not want it.
 
 ## Results
 
