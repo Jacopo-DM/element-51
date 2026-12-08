@@ -241,58 +241,58 @@ Work that no goal planned: problems, checks and small additions.
   - check: `uv run --locked pytest --no-cov -q tests/test_server.py -k without_a_build`
   - note: was a known problem. Without a build, `asgi_app()` fails at start because the `web/` folder is missing. The tests avoid this with a fake folder.
 - G0T45 remove the one copied piece of code
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. jscpd finds 0 clones.
   - files: rust/element-51-web/src/fields_ui.rs, rust/element-51-web/src/swatch_ui.rs
   - note: was a known problem, left alone on purpose as too small. jscpd 5.4.2 finds 11 lines (0.06% of 17,799), `fields_ui.rs:171-181` and `swatch_ui.rs:196-206`, from the series-colour and wrap work.
 - G0T46 give the web crate tests of its own
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. `cargo test` runs at least one test of `element-51-web`.
   - note: was a known problem. The canvas and page are tested through the core crate and the five Chromium walk-throughs (174 rows), and the rest by hand.
 - G0T47 share one graph between several server workers
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. Two workers show the same graph.
   - note: was a known problem. There is one `App` per process, so several workers would each hold their own graph.
 - G0T48 keep the undo history over a reload
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. Reload the page, press Ctrl+Z. The last edit is undone.
   - note: was a known problem. The history is per page, and edits by other pages or scripts are not in it (DESIGN.md, undo and redo).
 - G0T49 report the broken rust-lld upstream
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. An issue is open on rustup or Rust.
   - note: was a known problem. The WASM build works around it (CLAUDE.md, Things that bite).
 - G0T50 move the last fixed sizes into the theme
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. The 1 px borders, the banner and search-box paddings, the Run triangle and the letter spacing come from the theme.
   - note: was a known problem (DESIGN.md, task 22).
 - G0T51 shrink the WASM file with wasm-opt
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. The WASM file is smaller than 706 KB and the walk-throughs pass.
   - note: was a Tier 3 item. No size budget was set.
 - G0T52 add the extras that series-colour left out
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. You chose which to build, and those work.
   - note: was Tier 3 of `series-colour`. A live preview while the colour window is open, a hex text box, a Python call `app.set_colour` (`app.apply(SetColour(...))` works), a colour for anything but a series line.
 - G0T53 add the extras that save-as-csv left out
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. You chose which to build, and those work.
   - note: was Tier 3 of `save-as-csv`. A choice of separator or decimal mark, a CSV of a picture's pixels, copy to the clipboard.
 - G0T54 add the extras that matplotlib-png left out
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. You chose which to build, and those work.
   - note: was Tier 3 of `matplotlib-png` and a known problem. A PDF or SVG file, a figure size or style choice, log axes (a chart has no log mode), a title, axis names (a series carries none, so the x label is the fixed word `index`).
 - G0T55 add the extras that wrap-module left out
-  - status: proposed
+  - status: dropped 2026-12-08
   - priority: 3
   - check: user. You chose which to build, and those work.
   - note: was Tier 3 of `wrap-module`. Sub-menus by kind such as trig and bitwise (numpy gives no grouping that a program can read), a name prefix for a clash such as `add`, a test with `scipy.special` (scipy is not a dependency).
@@ -361,7 +361,7 @@ A `Plot` keeps its history across runs, a `Clock` node triggers runs at a rate, 
 
 A `Plot` keeps one point per linked input for every run, up to a limit, and the history can be cleared and exported.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest --no-cov -q tests/test_plot_history.py`
 
 - G5T1 write the spec of time-plot
@@ -375,14 +375,14 @@ A `Plot` keeps one point per linked input for every run, up to a limit, and the 
 
 A `Clock` job node runs the graph at its rate, also with the browser closed.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest --no-cov -q tests/test_clock.py`
 
 #### G5S3 tick
 
 A Slider whose `tick` input is linked to a Clock runs the graph only at the ticks, the links survive a save and a load, and all of it works by keyboard, at AA in all themes, with the number of points in the hidden tree.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest --no-cov -q tests/test_tick.py`
 
 ### G6 header-gif

@@ -1057,7 +1057,7 @@ chose the recommended options:
         outputs follow the loop (kind `f` float, `i` or `u` int, `b` bool). The result is
         converted to a plain `float`, `int` or `bool`. Calls run under `np.errstate(all="ignore")`,
         so a divide by zero gives `inf` or `nan` as numpy does and prints no warning (the page
-        shows them as `null`: Known problems).
+        shows them as `null`: PLAN.md, G0T5).
     - A ufunc is skipped, with its reason, when it has a `signature` (a generalised ufunc such as
         `matmul`, `matvec`, `vecdot`, `vecmat`: they need whole arrays) or no loop of those types
         (`isnat`: dates only). On numpy 2.5.4: 106 names, 90 distinct ufuncs, 85 nodes, 5 skipped.
@@ -2173,6 +2173,13 @@ have to go through `tools/compress_images.py`).
 
 - A readout when the mouse is over a chart (`plot-polish`, 2026-10-21): it was offered, and the
     user did not want it.
+- Eleven small tasks (G0T45 to G0T55, dropped by the user on 2026-12-08; PLAN.md has the detail
+    of each). Claude proposed the drop because none was worth its work: the copied code is 11
+    lines (T45); the core crate's tests and the Chromium walk-throughs test the web crate (T46);
+    nobody has asked for several server workers (T47), undo after a reload (T48) or the extras
+    of series-colour, save-as-csv, matplotlib-png and wrap-module (T52 to T55); the build works
+    around the broken rust-lld (T49); the fixed sizes do no harm (T50); and no size budget was
+    set for the WASM file (T51).
 
 ## Results
 
