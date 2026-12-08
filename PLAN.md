@@ -213,7 +213,7 @@ Work that no goal planned: problems, checks and small additions.
   - status: proposed
   - priority: 3
   - check: user. An isolated job starts and stops on Linux and Windows, with pictures at a high rate and with many jobs at once.
-  - note: was a known problem. They were checked on macOS only. A script without the `if __name__ == "__main__":` guard, which starts the server twice, was not tried either (the docs say to use the guard).
+  - note: was a known problem. They were checked on macOS only. A script without the `if __name__ == "__main__":` guard, which starts the server twice, was not tried either (the docs say to use the guard). Limits: a killed job gets no `Stopped`, so it cannot clean up after itself. It is killed 0.5 s after Stop, whether or not it was about to report. A start takes a fraction of a second more, because the child imports the node's module.
 - G0T40 check jobs that show pictures and many jobs at once
   - status: proposed
   - priority: 3
@@ -291,13 +291,18 @@ Work that no goal planned: problems, checks and small additions.
   - priority: 3
   - check: user. You chose which to build, and those work.
   - note: was Tier 3 of `matplotlib-png` and a known problem. A PDF or SVG file, a figure size or style choice, log axes (a chart has no log mode), a title, axis names (a series carries none, so the x label is the fixed word `index`).
+- G0T55 add the extras that wrap-module left out
+  - status: proposed
+  - priority: 3
+  - check: user. You chose which to build, and those work.
+  - note: was Tier 3 of `wrap-module`. Sub-menus by kind such as trig and bitwise (numpy gives no grouping that a program can read), a name prefix for a clash such as `add`, a test with `scipy.special` (scipy is not a dependency).
 
 ### G1 skeleton
 
 A Python author defines two node types, edits a graph of them in the browser, saves and loads it, and Python sees the result, all from one command. The six criteria are in DESIGN.md (Specs, skeleton).
 
 - kind: new behaviour
-- status: waiting
+- status: waiting, approved on 2026-10-19
 - added: 2026-10-19
 - check: user. Run `uv run examples/a_basics/a2_two_nodes.py`. Your browser opens the page, you can add and link nodes and press Run, and Ctrl+C ends it. Then run `examples/c_python_api/c3_save_load.py` and load a saved graph in an open page.
 
@@ -306,14 +311,14 @@ A Python author defines two node types, edits a graph of them in the browser, sa
 The user has seen the six criteria work in their own browser.
 
 - status: waiting
-- check: user. The same as for G1. You looked at `a2_two_nodes` before and said it looks good.
+- check: user. The same as for G1. You looked at `a2_two_nodes` before and said it looks good. Not yet seen by eye: the page opening in your own browser, and an open page taking over a loaded graph.
 
 ### G2 antimony-theme
 
 The editor looks and feels like Antimony (the CAD tool by Matt Keeter) by default, with themes that can be switched and the credit in the README. The five criteria, which are met, are in DESIGN.md (Specs, antimony-theme).
 
 - kind: new behaviour
-- status: waiting
+- status: waiting, approved on 2026-10-19
 - added: 2026-10-19
 - needs: G1
 - check: user. The same as for G2S1. You accepted the look itself before.
@@ -332,7 +337,6 @@ A port can carry an array of any shape and dtype, in place of `Series`, and nump
 - kind: new behaviour
 - status: proposed, the user approved the direction on 2026-10-22
 - added: 2026-10-22
-- needs: G5
 - check: user. The MNIST example draws its Plot from an `Array`, `sin` from the Numpy menu takes a whole array, and a graph saved by 0.3.0 looks the same after loading.
 
 ### G4 auto-run-default
@@ -342,7 +346,6 @@ A port can carry an array of any shape and dtype, in place of `Series`, and nump
 - kind: new behaviour
 - status: proposed
 - added: 2026-10-23
-- needs: G5
 - check: `uv run --locked python tools/run_browser_tests.py --only uiKeysAutoDefault`
 
 ### G5 time-plot
@@ -566,7 +569,7 @@ Oldest first.
 - G3: is a 2-D array shown as a picture or as a table?
 - G3: does the file format need a change? A saved file holds no port types (only values, positions, links and series colours keyed by input name), so maybe none. The spec checks this.
 - G4: does `serve(auto_run=False)` let a host keep the old start? Nobody has asked for it, so not by default. A job node must never start by itself.
-- G4 and G5 touch the same files (the run triggers and `autorun.rs`). Is the proposed order right, G5 first and then G4?
+- The proposed order is G5 first, then G3 and G4. Is it right? G4 and G5 touch the same files (the run triggers and `autorun.rs`).
 - G5: how does a job trigger a run of the graph? Today the engine runs a node after a job only when the job ends, so this is new.
 - G5: what type is the `tick` port, a counter `int` from the Clock or a new port kind?
 - G5: does a Run press also append a point? Recommended: yes, it is a run.
