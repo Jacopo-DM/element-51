@@ -251,6 +251,13 @@ Work that no goal planned: problems, checks and small additions.
   - files: README.md
   - cost: about 10 minutes
   - note: the files in `dist/` date from 2026-10-24, before the README's new header, so PyPI would show the old README. The header shows `docs/logo.png` by a relative path, which PyPI cannot show (DESIGN.md, Gotchas). A version on PyPI cannot be replaced, so do this before G0T1.
+- G0T58 let the canvas take dreamland's colours and talk to a dreamland frame
+  - status: proposed
+  - priority: 3
+  - check: user. In dreamland's graph example, the canvas has the look's colours and runs without `examples/graph/stand_in.js`, and a test here shows the canvas inside a real dreamland frame.
+  - repo: dreamland, in `../207_dreamland`, has its half since 2026-12-09 (dreamland G12T15)
+  - cost: about half a day
+  - note: element_51 does not use dreamland yet, and dreamland never depends on element_51. A page inside a dreamland frame gets the look's colours as `--dreamland-*` CSS variables and may post `{id, text}` to its parent, getting `{id, accepted}` back (dreamland DESIGN.md, Messages of a frame). The canvas would read those variables with its own map from its theme keys (today the map is in dreamland's `examples/graph/stand_in.js`, 28 of about 42 keys) and post messages in place of opening a WebSocket. The user agreed on 2026-12-09 that the test of the canvas in a real dreamland frame belongs here, so that a dreamland change that breaks the canvas fails in this repo. It needs dreamland as a test dependency, which needs the user's approval.
 
 ### G1 skeleton
 
