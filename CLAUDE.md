@@ -234,7 +234,7 @@ difference on 2026-10-23.
 - A pane screenshot taken right after a script action can show the previous frame (a ring or
     menu that is not there yet); take a second screenshot before deciding something is wrong.
 - An override of `Node.run` takes `@override` (from `typing`), or ruff's
-    `no-self-use` flags every `run` that does not use `self`.
+    `unused-self` flags every `run` that does not use `self`.
 - Moving code out of a web or core file can break a Rust test that reads that file by name
     with `include_str!`, and the no-hex-colour scan in `rust/element-51-core/tests/theme.rs`
     only reads the files it lists: add a new web module that holds drawing or menu code to

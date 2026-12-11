@@ -2486,6 +2486,6 @@ have to go through `tools/compress_images.py`).
     with the `Ufunc` protocol. Two typing traps met there: mypy counts `np.dtype` in an annotation as an
     explicit `Any` (`np.dtype[np.generic]` too; compare `dtype.name` strings instead), and a pydantic model
     made with `create_model` does not type-check (one `UfuncOutputs` model with `extra="allow"` serves every
-    ufunc). In a notebook ruff refuses `# noqa` as everywhere (`# ruff: ignore[exec-builtin]  # reason`),
+    ufunc). In a notebook ruff refuses `# noqa` as everywhere (`# ruff: ignore[exec]  # reason`),
     and `ty` flags a value typed `object` (what `Registered.call` returns) passed to `math.isnan` or a plot, so
     the notebook checks `type(value) is float` in a small helper first.
