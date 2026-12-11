@@ -356,7 +356,7 @@ class JobRunner:
         except ChildFailedError as error:
             job.error = error.reason
             outcome = "failed"
-        except Exception as error:  # ruff: ignore[blind-except]  # job code can raise anything; the card shows it
+        except Exception as error:  # ruff: ignore[catch-exception-or-base-exception]  # job code can raise anything; the card shows it
             job.error = describe_error(error)
             outcome = "failed"
         with self._lock:

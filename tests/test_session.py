@@ -380,7 +380,7 @@ def test_source_inside_a_function_is_dedented() -> None:
 def test_an_unreadable_source_says_why_and_shows_no_code() -> None:
     """A function made by `exec` has no file to read."""
     namespace: dict[str, object] = {"node": node}
-    exec("@node\ndef made(a: float) -> float:\n    return a", namespace)  # ruff: ignore[exec-builtin]  # a node with no source file is the case under test
+    exec("@node\ndef made(a: float) -> float:\n    return a", namespace)  # ruff: ignore[exec]  # a node with no source file is the case under test
     made = namespace["made"]
     assert isinstance(made, NodeFunction)
     app = App([made])

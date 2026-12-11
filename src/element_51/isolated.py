@@ -126,7 +126,7 @@ def child_main(
         execute(function, inputs, stop, _QueueSink(outbox))
     except Stopped:
         outbox.put(Ended())
-    except Exception as error:  # ruff: ignore[blind-except]  # job code can raise anything; the card shows it
+    except Exception as error:  # ruff: ignore[catch-exception-or-base-exception]  # job code can raise anything; the card shows it
         outbox.put(Failed(error=describe_error(error)))
     else:
         outbox.put(Ended())

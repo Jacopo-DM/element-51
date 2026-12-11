@@ -277,7 +277,7 @@ def test_a_class_run_without_a_return_hint_is_refused() -> None:
         class Bad(Node):
             x: float = 0.0
 
-            def run(self):  # type: ignore[no-untyped-def]  # ruff: ignore[missing-return-type-private-function]  # pragma: no cover  # never called; the point of the test
+            def run(self):  # type: ignore[no-untyped-def]  # ruff: ignore[missing-return-annotation-for-private-function]  # pragma: no cover  # never called; the point of the test
                 return self.x
 
 

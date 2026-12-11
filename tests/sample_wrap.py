@@ -24,7 +24,7 @@ def shout(
     return text.upper() if loud else text
 
 
-def untyped(a, b) -> float:  # type: ignore[no-untyped-def]  # the missing hints are the test  # ruff: ignore[missing-type-function-argument]  # same  # pragma: no cover
+def untyped(a, b) -> float:  # type: ignore[no-untyped-def]  # the missing hints are the test  # ruff: ignore[unannotated-parameter]  # same  # pragma: no cover
     return float(a is b)
 
 

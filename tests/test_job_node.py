@@ -124,7 +124,7 @@ def test_a_job_without_a_return_hint_is_refused() -> None:
 
         class Unhinted(JobNode[None]):
             @override
-            def work(self, report: Report):  # type: ignore[no-untyped-def]  # ruff: ignore[missing-return-type-private-function]  # the missing return hint is the point
+            def work(self, report: Report):  # type: ignore[no-untyped-def]  # ruff: ignore[missing-return-annotation-for-private-function]  # the missing return hint is the point
                 return 1  # pragma: no cover  # never runs
 
 
